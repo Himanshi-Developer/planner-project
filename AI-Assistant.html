@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Doubt Assistant - AI Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>AI Study Planner</h2>
+                <p>Smart Learning System</p>
+            </div>
+
+            <nav>
+
+                <a href="dashboard.html">
+                    🏠 Dashboard
+                </a>
+
+                <a href="subjects.html">
+                    📚 Subjects
+                </a>
+
+                <a href="planner.html">
+                    📅 Study Planner
+                </a>
+
+                <a href="progress.html">
+                    📊 Progress
+                </a>
+
+                <a href="quiz.html">
+                    📝 Quiz
+                </a>
+
+                <a href="ai-assistant.html" class="active">
+                    🤖 AI Doubt Assistant
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="login.html">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>AI Doubt Assistant</h1>
+
+                    <p>
+                        Ask questions and get instant study assistance.
+                    </p>
+
+                </div>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        H
+                    </div>
+
+                    <div>
+                        <strong>Student</strong>
+                        <span>Active Learner</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- AI ASSISTANT -->
+
+            <section class="ai-assistant-container">
+
+                <!-- AI HEADER -->
+
+                <div class="ai-assistant-header">
+
+                    <div class="ai-avatar">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <h2>AI Study Assistant</h2>
+
+                        <p>
+                            Your virtual learning companion
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="clear-chat"
+                        onclick="clearChat()">
+
+                        🗑 Clear Chat
+
+                    </button>
+
+                </div>
+
+
+                <!-- CHAT AREA -->
+
+                <div
+                    id="chatArea"
+                    class="chat-area">
+
+                    <!-- WELCOME MESSAGE -->
+
+                    <div class="message ai-message">
+
+                        <div class="message-avatar">
+                            🤖
+                        </div>
+
+                        <div class="message-content">
+
+                            <strong>AI Assistant</strong>
+
+                            <p>
+                                Hello! 👋 I'm your AI Study Assistant.
+                                Ask me a question about Mathematics,
+                                Programming, Database, Operating Systems,
+                                Computer Networks or other academic topics.
+                            </p>
+
+                            <span class="message-time">
+                                Just now
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK QUESTIONS -->
+
+                <div class="quick-questions">
+
+                    <span>Try asking:</span>
+
+                    <button onclick="quickQuestion('What is binary search?')">
+                        What is binary search?
+                    </button>
+
+                    <button onclick="quickQuestion('What is inheritance in Java?')">
+                        What is inheritance?
+                    </button>
+
+                    <button onclick="quickQuestion('What is normalization in DBMS?')">
+                        What is normalization?
+                    </button>
+
+                </div>
+
+
+                <!-- INPUT -->
+
+                <div class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Type your doubt here..."
+                        onkeydown="handleEnter(event)">
+
+                    <button
+                        onclick="sendMessage()">
+
+                        Send ➤
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURES -->
+
+            <section class="ai-features">
+
+                <div class="ai-feature-card">
+
+                    <div class="feature-icon">
+                        💡
+                    </div>
+
+                    <h3>Instant Answers</h3>
+
+                    <p>
+                        Get quick explanations for common academic concepts.
+                    </p>
+
+                </div>
+
+
+                <div class="ai-feature-card">
+
+                    <div class="feature-icon">
+                        📚
+                    </div>
+
+                    <h3>Study Support</h3>
+
+                    <p>
+                        Ask questions related to your subjects and learning.
+                    </p>
+
+                </div>
+
+
+                <div class="ai-feature-card">
+
+                    <div class="feature-icon">
+                        🎯
+                    </div>
+
+                    <h3>Concept Focus</h3>
+
+                    <p>
+                        Receive simple explanations designed for students.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        /* ========================= */
+        /* AI KNOWLEDGE BASE */
+        /* ========================= */
+
+        const responses = {
+
+            "binary search":
+
+                "Binary Search is an efficient searching algorithm used on a sorted array. It repeatedly divides the search space into two halves. Its time complexity is O(log n).",
+
+            "linear search":
+
+                "Linear Search checks each element one by one until the required element is found. Its average time complexity is O(n).",
+
+            "stack":
+
+                "A Stack is a linear data structure that follows the LIFO principle — Last In, First Out. Common operations are push, pop and peek.",
+
+            "queue":
+
+                "A Queue follows the FIFO principle — First In, First Out. Elements are inserted from the rear and removed from the front.",
+
+            "inheritance":
+
+                "Inheritance is an OOP concept in which one class acquires properties and methods of another class. In Java, it is commonly implemented using the extends keyword.",
+
+            "polymorphism":
+
+                "Polymorphism means one interface having multiple forms. In Java, method overloading and method overriding are common examples.",
+
+            "encapsulation":
+
+                "Encapsulation means wrapping data and methods together inside a class and controlling access to the data using access modifiers such as private.",
+
+            "abstraction":
+
+                "Abstraction means hiding implementation details and showing only the essential features of an object. Java supports abstraction using abstract classes and interfaces.",
+
+            "normalization":
+
+                "Database normalization is the process of organizing data to reduce redundancy and improve data integrity. Common normal forms include 1NF, 2NF, 3NF and BCNF.",
+
+            "primary key":
+
+                "A Primary Key uniquely identifies each record in a database table. It cannot contain duplicate values and normally cannot be NULL.",
+
+            "foreign key":
+
+                "A Foreign Key is a field that creates a relationship between two tables by referring to the Primary Key of another table.",
+
+            "operating system":
+
+                "An Operating System is system software that manages hardware and software resources and provides services to application programs.",
+
+            "process":
+
+                "A process is a program that is currently being executed. The operating system manages processes using scheduling, memory allocation and other mechanisms.",
+
+            "ram":
+
+                "RAM stands for Random Access Memory. It is temporary memory used by the computer to store data and programs that are currently being used.",
+
+            "http":
+
+                "HTTP stands for HyperText Transfer Protocol. It is an application-layer protocol used for communication between web browsers and web servers.",
+
+            "html":
+
+                "HTML stands for HyperText Markup Language. It provides the basic structure of web pages using elements such as headings, paragraphs, links and forms.",
+
+            "css":
+
+                "CSS stands for Cascading Style Sheets. It is used to control the appearance and layout of HTML elements.",
+
+            "javascript":
+
+                "JavaScript is a programming language commonly used to make web pages interactive and dynamic. It can respond to user actions and modify webpage content.",
+
+            "logarithm":
+
+                "A logarithm answers the question: 'To what power must the base be raised to obtain a given number?' For example, log₂8 = 3 because 2³ = 8.",
+
+            "probability":
+
+                "Probability measures how likely an event is to occur. For equally likely outcomes, Probability = Favorable Outcomes / Total Outcomes."
+
+        };
+
+
+        /* ========================= */
+        /* SEND MESSAGE */
+        /* ========================= */
+
+        function sendMessage() {
+
+            const input =
+                document.getElementById("userInput");
+
+            const question =
+                input.value.trim();
+
+
+            if (question === "") {
+
+                alert("Please type your question.");
+
+                return;
+
+            }
+
+
+            addMessage(
+                question,
+                "user"
+            );
+
+
+            input.value = "";
+
+
+            setTimeout(
+                function() {
+
+                    const answer =
+                        generateAnswer(question);
+
+                    addMessage(
+                        answer,
+                        "ai"
+                    );
+
+                },
+                500
+            );
+
+        }
+
+
+        /* ========================= */
+        /* GENERATE ANSWER */
+        /* ========================= */
+
+        function generateAnswer(question) {
+
+            const lowerQuestion =
+                question.toLowerCase();
+
+
+            for (
+                const keyword in responses
+            ) {
+
+                if (
+                    lowerQuestion.includes(keyword)
+                ) {
+
+                    return responses[keyword];
+
+                }
+
+            }
+
+
+            return "That's a good question! 📚 I recommend breaking the concept into smaller parts and reviewing its definition, examples and applications. Try asking me about a specific topic such as binary search, inheritance, normalization, operating systems, logarithms or probability.";
+
+        }
+
+
+        /* ========================= */
+        /* ADD MESSAGE */
+        /* ========================= */
+
+        function addMessage(text, type) {
+
+            const chatArea =
+                document.getElementById("chatArea");
+
+
+            const message =
+                document.createElement("div");
+
+
+            message.className =
+                "message " +
+                (type === "user"
+                    ? "user-message"
+                    : "ai-message");
+
+
+            const avatar =
+                type === "user"
+                    ? "H"
+                    : "🤖";
+
+
+            const name =
+                type === "user"
+                    ? "You"
+                    : "AI Assistant";
+
+
+            message.innerHTML = `
+
+                <div class="message-avatar">
+                    ${avatar}
+                </div>
+
+                <div class="message-content">
+
+                    <strong>
+                        ${name}
+                    </strong>
+
+                    <p>
+                        ${escapeHTML(text)}
+                    </p>
+
+                    <span class="message-time">
+                        Just now
+                    </span>
+
+                </div>
+
+            `;
+
+
+            chatArea.appendChild(message);
+
+
+            chatArea.scrollTop =
+                chatArea.scrollHeight;
+
+        }
+
+
+        /* ========================= */
+        /* QUICK QUESTIONS */
+        /* ========================= */
+
+        function quickQuestion(question) {
+
+            document.getElementById("userInput")
+                .value = question;
+
+            sendMessage();
+
+        }
+
+
+        /* ========================= */
+        /* ENTER KEY */
+        /* ========================= */
+
+        function handleEnter(event) {
+
+            if (event.key === "Enter") {
+
+                sendMessage();
+
+            }
+
+        }
+
+
+        /* ========================= */
+        /* CLEAR CHAT */
+        /* ========================= */
+
+        function clearChat() {
+
+            const chatArea =
+                document.getElementById("chatArea");
+
+
+            chatArea.innerHTML = `
+
+                <div class="message ai-message">
+
+                    <div class="message-avatar">
+                        🤖
+                    </div>
+
+                    <div class="message-content">
+
+                        <strong>
+                            AI Assistant
+                        </strong>
+
+                        <p>
+                            Chat cleared! 👋
+                            What would you like to learn?
+                        </p>
+
+                        <span class="message-time">
+                            Just now
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* ========================= */
+        /* SECURITY HELPER */
+        /* ========================= */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

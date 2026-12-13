@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz - AI Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>AI Study Planner</h2>
+                <p>Smart Learning System</p>
+            </div>
+
+            <nav>
+
+                <a href="dashboard.html">
+                    🏠 Dashboard
+                </a>
+
+                <a href="subjects.html">
+                    📚 Subjects
+                </a>
+
+                <a href="planner.html">
+                    📅 Study Planner
+                </a>
+
+                <a href="progress.html">
+                    📊 Progress
+                </a>
+
+                <a href="quiz.html" class="active">
+                    📝 Quiz
+                </a>
+
+                <a href="ai-assistant.html">
+                    🤖 AI Doubt Assistant
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="login.html">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Knowledge Quiz</h1>
+
+                    <p>
+                        Test your knowledge and analyze your performance.
+                    </p>
+
+                </div>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        H
+                    </div>
+
+                    <div>
+                        <strong>Student</strong>
+                        <span>Active Learner</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- QUIZ CONTAINER -->
+
+            <section class="quiz-container" id="quizContainer">
+
+                <div class="quiz-top">
+
+                    <div>
+
+                        <span class="quiz-label">
+                            AI Study Assessment
+                        </span>
+
+                        <h2 id="questionNumber">
+                            Question 1 of 10
+                        </h2>
+
+                    </div>
+
+                    <div class="quiz-score">
+                        Score: <strong id="currentScore">0</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="quiz-progress">
+
+                    <div id="quizProgress"></div>
+
+                </div>
+
+
+                <!-- QUESTION -->
+
+                <div class="question-box">
+
+                    <h2 id="questionText">
+                        Question will appear here
+                    </h2>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div id="optionsContainer" class="options-container">
+                </div>
+
+
+                <!-- QUIZ BUTTONS -->
+
+                <div class="quiz-navigation">
+
+                    <button
+                        id="previousBtn"
+                        class="quiz-secondary"
+                        onclick="previousQuestion()">
+
+                        ← Previous
+
+                    </button>
+
+                    <button
+                        id="nextBtn"
+                        class="quiz-primary"
+                        onclick="nextQuestion()">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULT -->
+
+            <section
+                class="quiz-result"
+                id="quizResult"
+                style="display:none;">
+
+                <div class="result-icon">
+                    🎉
+                </div>
+
+                <h2>Quiz Completed!</h2>
+
+                <p>Your final score is</p>
+
+                <div class="final-score" id="finalScore">
+                    0/10
+                </div>
+
+                <div class="result-message" id="resultMessage">
+                </div>
+
+                <div class="best-score">
+                    🏆 Best Score:
+                    <strong id="bestScore">0/10</strong>
+                </div>
+
+                <button
+                    class="quiz-primary retake-btn"
+                    onclick="retakeQuiz()">
+
+                    🔄 Retake Quiz
+
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        /* ========================= */
+        /* QUIZ QUESTIONS */
+        /* ========================= */
+
+        const questions = [
+
+            {
+                question: "Which data structure follows the LIFO principle?",
+
+                options: [
+                    "Queue",
+                    "Stack",
+                    "Array",
+                    "Linked List"
+                ],
+
+                answer: 1
+            },
+
+
+            {
+                question: "What is the time complexity of binary search?",
+
+                options: [
+                    "O(n)",
+                    "O(n²)",
+                    "O(log n)",
+                    "O(1)"
+                ],
+
+                answer: 2
+            },
+
+
+            {
+                question: "Which language is primarily used for styling web pages?",
+
+                options: [
+                    "HTML",
+                    "CSS",
+                    "Java",
+                    "Python"
+                ],
+
+                answer: 1
+            },
+
+
+            {
+                question: "Which SQL command is used to retrieve data from a database?",
+
+                options: [
+                    "INSERT",
+                    "UPDATE",
+                    "SELECT",
+                    "DELETE"
+                ],
+
+                answer: 2
+            },
+
+
+            {
+                question: "Which OOP concept allows a class to acquire properties of another class?",
+
+                options: [
+                    "Encapsulation",
+                    "Inheritance",
+                    "Abstraction",
+                    "Polymorphism"
+                ],
+
+                answer: 1
+            },
+
+
+            {
+                question: "Which operating system component manages processes?",
+
+                options: [
+                    "Compiler",
+                    "Kernel",
+                    "Browser",
+                    "Database"
+                ],
+
+                answer: 1
+            },
+
+
+            {
+                question: "Which protocol is commonly used to transfer web pages?",
+
+                options: [
+                    "HTTP",
+                    "FTP",
+                    "SMTP",
+                    "SSH"
+                ],
+
+                answer: 0
+            },
+
+
+            {
+                question: "What does RAM stand for?",
+
+                options: [
+                    "Read Access Memory",
+                    "Random Access Memory",
+                    "Run Access Memory",
+                    "Rapid Access Module"
+                ],
+
+                answer: 1
+            },
+
+
+            {
+                question: "Which symbol is used for a single-line comment in JavaScript?",
+
+                options: [
+                    "##",
+                    "//",
+                    "<!--",
+                    "**"
+                ],
+
+                answer: 1
+            },
+
+
+            {
+                question: "Which mathematical structure is used to represent relationships between objects?",
+
+                options: [
+                    "Graph",
+                    "Stack",
+                    "Queue",
+                    "Compiler"
+                ],
+
+                answer: 0
+            }
+
+        ];
+
+
+        /* ========================= */
+        /* QUIZ VARIABLES */
+        /* ========================= */
+
+        let currentQuestion = 0;
+
+        let userAnswers =
+            new Array(questions.length).fill(null);
+
+
+        /* ========================= */
+        /* LOAD QUESTION */
+        /* ========================= */
+
+        function loadQuestion() {
+
+            const question =
+                questions[currentQuestion];
+
+
+            document.getElementById("questionNumber")
+                .textContent =
+                `Question ${currentQuestion + 1} of ${questions.length}`;
+
+
+            document.getElementById("questionText")
+                .textContent =
+                question.question;
+
+
+            document.getElementById("currentScore")
+                .textContent =
+                calculateCurrentScore();
+
+
+            const progress =
+                ((currentQuestion + 1) / questions.length) * 100;
+
+
+            document.getElementById("quizProgress")
+                .style.width =
+                progress + "%";
+
+
+            const optionsContainer =
+                document.getElementById("optionsContainer");
+
+
+            optionsContainer.innerHTML = "";
+
+
+            question.options.forEach(
+                function(option, index) {
+
+                    const optionButton =
+                        document.createElement("button");
+
+
+                    optionButton.className =
+                        "quiz-option";
+
+
+                    if (userAnswers[currentQuestion] === index) {
+
+                        optionButton.classList.add("selected");
+
+                    }
+
+
+                    optionButton.innerHTML = `
+
+                        <span class="option-letter">
+                            ${String.fromCharCode(65 + index)}
+                        </span>
+
+                        <span>
+                            ${option}
+                        </span>
+
+                    `;
+
+
+                    optionButton.onclick =
+                        function() {
+
+                            selectAnswer(index);
+
+                        };
+
+
+                    optionsContainer.appendChild(
+                        optionButton
+                    );
+
+                }
+            );
+
+
+            document.getElementById("previousBtn")
+                .disabled =
+                currentQuestion === 0;
+
+
+            if (currentQuestion === questions.length - 1) {
+
+                document.getElementById("nextBtn")
+                    .textContent =
+                    "Finish Quiz ✓";
+
+            } else {
+
+                document.getElementById("nextBtn")
+                    .textContent =
+                    "Next →";
+
+            }
+
+        }
+
+
+        /* ========================= */
+        /* SELECT ANSWER */
+        /* ========================= */
+
+        function selectAnswer(index) {
+
+            userAnswers[currentQuestion] =
+                index;
+
+            loadQuestion();
+
+        }
+
+
+        /* ========================= */
+        /* NEXT QUESTION */
+        /* ========================= */
+
+        function nextQuestion() {
+
+            if (userAnswers[currentQuestion] === null) {
+
+                alert("Please select an answer first.");
+
+                return;
+
+            }
+
+
+            if (currentQuestion <
+                questions.length - 1) {
+
+                currentQuestion++;
+
+                loadQuestion();
+
+            } else {
+
+                finishQuiz();
+
+            }
+
+        }
+
+
+        /* ========================= */
+        /* PREVIOUS QUESTION */
+        /* ========================= */
+
+        function previousQuestion() {
+
+            if (currentQuestion > 0) {
+
+                currentQuestion--;
+
+                loadQuestion();
+
+            }
+
+        }
+
+
+        /* ========================= */
+        /* CALCULATE SCORE */
+        /* ========================= */
+
+        function calculateCurrentScore() {
+
+            let score = 0;
+
+
+            userAnswers.forEach(
+                function(answer, index) {
+
+                    if (
+                        answer !== null &&
+                        answer === questions[index].answer
+                    ) {
+
+                        score++;
+
+                    }
+
+                }
+            );
+
+
+            return score;
+
+        }
+
+
+        /* ========================= */
+        /* FINISH QUIZ */
+        /* ========================= */
+
+        function finishQuiz() {
+
+            const score =
+                calculateCurrentScore();
+
+
+            document.getElementById("quizContainer")
+                .style.display = "none";
+
+
+            document.getElementById("quizResult")
+                .style.display = "block";
+
+
+            document.getElementById("finalScore")
+                .textContent =
+                `${score}/${questions.length}`;
+
+
+            let message;
+
+
+            if (score >= 9) {
+
+                message =
+                    "Excellent! 🌟 Your knowledge level is outstanding.";
+
+            }
+
+            else if (score >= 7) {
+
+                message =
+                    "Great work! 👍 Keep practicing to reach an excellent score.";
+
+            }
+
+            else if (score >= 5) {
+
+                message =
+                    "Good attempt! 📚 Focus on your weaker topics.";
+
+            }
+
+            else {
+
+                message =
+                    "Keep learning! 💪 Review the concepts and try again.";
+
+            }
+
+
+            document.getElementById("resultMessage")
+                .textContent =
+                message;
+
+
+            saveBestScore(score);
+
+        }
+
+
+        /* ========================= */
+        /* BEST SCORE */
+        /* ========================= */
+
+        function saveBestScore(score) {
+
+            const oldBest =
+                Number(
+                    localStorage.getItem("bestQuizScore")
+                ) || 0;
+
+
+            const best =
+                Math.max(oldBest, score);
+
+
+            localStorage.setItem(
+                "bestQuizScore",
+                best
+            );
+
+
+            document.getElementById("bestScore")
+                .textContent =
+                `${best}/${questions.length}`;
+
+        }
+
+
+        /* ========================= */
+        /* RETAKE QUIZ */
+        /* ========================= */
+
+        function retakeQuiz() {
+
+            currentQuestion = 0;
+
+            userAnswers =
+                new Array(questions.length).fill(null);
+
+
+            document.getElementById("quizContainer")
+                .style.display = "block";
+
+
+            document.getElementById("quizResult")
+                .style.display = "none";
+
+
+            loadQuestion();
+
+        }
+
+
+        /* ========================= */
+        /* LOAD SAVED BEST SCORE */
+        /* ========================= */
+
+        function loadBestScore() {
+
+            const best =
+                Number(
+                    localStorage.getItem("bestQuizScore")
+                ) || 0;
+
+
+            document.getElementById("bestScore")
+                .textContent =
+                `${best}/${questions.length}`;
+
+        }
+
+
+        /* START QUIZ */
+
+        loadQuestion();
+
+        loadBestScore();
+
+    </script>
+
+</body>
+
+</html>

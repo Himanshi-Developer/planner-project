@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - AI Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>AI Study Planner</h2>
+                <p>Smart Learning System</p>
+            </div>
+
+
+            <nav>
+
+                <a href="#" class="active">
+                    🏠 Dashboard
+                </a>
+
+                <a href="subjects.html">
+                    📚 Subjects
+                </a>
+
+               <a href="planner.html">
+                    📅 Study Planner
+               </a>
+
+                <a href="progress.html">
+                    📊 Progress
+                </a>
+
+               <a href="quiz.html">
+                    📝 Quiz
+                </a>
+
+                <a href="ai-assistant.html">
+                    🤖 AI Doubt Assistant
+                 </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="login.html">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Track your learning and improve your performance.
+                    </p>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        H
+                    </div>
+
+                    <div>
+
+                        <strong>Student</strong>
+
+                        <span>Active Learner</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+
+            <section class="welcome-card">
+
+                <div>
+
+                    <h2>Good Morning, Student! 👋</h2>
+
+                    <p>
+                        Stay consistent today and keep moving towards your academic goals.
+                    </p>
+
+                </div>
+
+                <div class="goal">
+
+                    <span>Daily Goal</span>
+
+                    <strong>4 Hours</strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <p>Total Subjects</p>
+
+                        <h2>6</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏱️
+                    </div>
+
+                    <div>
+
+                        <p>Study Hours</p>
+
+                        <h2>24h</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📈
+                    </div>
+
+                    <div>
+
+                        <p>Average Score</p>
+
+                        <h2>78%</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🔥
+                    </div>
+
+                    <div>
+
+                        <p>Study Streak</p>
+
+                        <h2>7 Days</h2>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- CONTENT GRID -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- TODAY'S PLAN -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>Today's Study Plan</h3>
+
+                            <p>Your scheduled learning activities</p>
+
+                        </div>
+
+                        <button class="small-btn">
+                            + Add Task
+                        </button>
+
+                    </div>
+
+
+                    <div class="task">
+
+                        <div class="task-check">
+                            ✓
+                        </div>
+
+                        <div class="task-info">
+
+                            <strong>Mathematics</strong>
+
+                            <span>Algebra & Equations</span>
+
+                        </div>
+
+                        <span class="task-time">
+                            2:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="task">
+
+                        <div class="task-check pending">
+                            ○
+                        </div>
+
+                        <div class="task-info">
+
+                            <strong>Computer Science</strong>
+
+                            <span>Data Structures</span>
+
+                        </div>
+
+                        <span class="task-time">
+                            4:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="task">
+
+                        <div class="task-check pending">
+                            ○
+                        </div>
+
+                        <div class="task-info">
+
+                            <strong>Database</strong>
+
+                            <span>SQL & Normalization</span>
+
+                        </div>
+
+                        <span class="task-time">
+                            6:00 PM
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- PERFORMANCE -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>Performance Overview</h3>
+
+                            <p>Current academic performance</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>Mathematics</span>
+
+                            <strong>82%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:82%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>Computer Science</span>
+
+                            <strong>76%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:76%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>Database</span>
+
+                            <strong>71%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:71%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>Programming</span>
+
+                            <strong>88%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:88%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- AI RECOMMENDATION -->
+
+            <section class="ai-card">
+
+                <div class="ai-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h3>AI Study Recommendation</h3>
+
+                    <p>
+                        Based on your current performance, you should spend
+                        more time on <strong>Database</strong> and
+                        <strong>Computer Science</strong>.
+                        Improving these subjects can increase your overall
+                        performance.
+                    </p>
+
+                </div>
+
+                <button onclick="alert('AI recommendation generated successfully!')">
+                    View Recommendation
+                </button>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

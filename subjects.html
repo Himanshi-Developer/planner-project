@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subjects - AI Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>AI Study Planner</h2>
+                <p>Smart Learning System</p>
+            </div>
+
+            <nav>
+
+                <a href="dashboard.html">
+                    🏠 Dashboard
+                </a>
+
+                <a href="subjects.html" class="active">
+                    📚 Subjects
+                </a>
+
+                <a href="planner.html">
+                    📅 Study Planner
+                </a>
+                
+
+                <a href="progress.html">
+                    📊 Progress
+                </a>
+
+                <a href="quiz.html">
+                    📝 Quiz
+                </a>
+
+                <a href="ai-assistant.html">
+                    🤖 AI Doubt Assistant
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="login.html">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>My Subjects</h1>
+
+                    <p>
+                        Manage your subjects and monitor your learning progress.
+                    </p>
+
+                </div>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        H
+                    </div>
+
+                    <div>
+
+                        <strong>Student</strong>
+
+                        <span>Active Learner</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- SUBJECT SUMMARY -->
+
+            <section class="welcome-card">
+
+                <div>
+
+                    <h2>Academic Overview 📚</h2>
+
+                    <p>
+                        You are currently studying 6 subjects.
+                        Keep improving your weaker areas.
+                    </p>
+
+                </div>
+
+                <div class="goal">
+
+                    <span>Overall Progress</span>
+
+                    <strong>78%</strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBJECT CARDS -->
+
+            <section class="subject-grid">
+
+
+                <!-- MATHEMATICS -->
+
+                <div class="subject-card">
+
+                    <div class="subject-top">
+
+                        <div class="subject-icon">
+                            🔢
+                        </div>
+
+                        <span class="difficulty medium">
+                            Medium
+                        </span>
+
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <p>
+                        Algebra, Calculus, Probability and Discrete Mathematics
+                    </p>
+
+                    <div class="subject-progress">
+
+                        <div class="progress-label">
+
+                            <span>Progress</span>
+
+                            <strong>82%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:82%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="subject-btn"
+                        onclick="openSubject('Mathematics')">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+                <!-- COMPUTER SCIENCE -->
+
+                <div class="subject-card">
+
+                    <div class="subject-top">
+
+                        <div class="subject-icon">
+                            💻
+                        </div>
+
+                        <span class="difficulty hard">
+                            Hard
+                        </span>
+
+                    </div>
+
+                    <h3>Computer Science</h3>
+
+                    <p>
+                        Data Structures, Algorithms and Computer Networks
+                    </p>
+
+                    <div class="subject-progress">
+
+                        <div class="progress-label">
+
+                            <span>Progress</span>
+
+                            <strong>76%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:76%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="subject-btn"
+                        onclick="openSubject('Computer Science')">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+                <!-- DATABASE -->
+
+                <div class="subject-card">
+
+                    <div class="subject-top">
+
+                        <div class="subject-icon">
+                            🗄️
+                        </div>
+
+                        <span class="difficulty hard">
+                            Hard
+                        </span>
+
+                    </div>
+
+                    <h3>Database Management</h3>
+
+                    <p>
+                        SQL, ER Models, Normalization and Transactions
+                    </p>
+
+                    <div class="subject-progress">
+
+                        <div class="progress-label">
+
+                            <span>Progress</span>
+
+                            <strong>71%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:71%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="subject-btn"
+                        onclick="openSubject('Database Management')">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+                <!-- PROGRAMMING -->
+
+                <div class="subject-card">
+
+                    <div class="subject-top">
+
+                        <div class="subject-icon">
+                            👨‍💻
+                        </div>
+
+                        <span class="difficulty easy">
+                            Easy
+                        </span>
+
+                    </div>
+
+                    <h3>Programming</h3>
+
+                    <p>
+                        Java, Object-Oriented Programming and Problem Solving
+                    </p>
+
+                    <div class="subject-progress">
+
+                        <div class="progress-label">
+
+                            <span>Progress</span>
+
+                            <strong>88%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:88%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="subject-btn"
+                        onclick="openSubject('Programming')">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+                <!-- OPERATING SYSTEM -->
+
+                <div class="subject-card">
+
+                    <div class="subject-top">
+
+                        <div class="subject-icon">
+                            ⚙️
+                        </div>
+
+                        <span class="difficulty medium">
+                            Medium
+                        </span>
+
+                    </div>
+
+                    <h3>Operating Systems</h3>
+
+                    <p>
+                        Processes, Memory Management, Scheduling and File Systems
+                    </p>
+
+                    <div class="subject-progress">
+
+                        <div class="progress-label">
+
+                            <span>Progress</span>
+
+                            <strong>69%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:69%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="subject-btn"
+                        onclick="openSubject('Operating Systems')">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+                <!-- COMPUTER NETWORKS -->
+
+                <div class="subject-card">
+
+                    <div class="subject-top">
+
+                        <div class="subject-icon">
+                            🌐
+                        </div>
+
+                        <span class="difficulty medium">
+                            Medium
+                        </span>
+
+                    </div>
+
+                    <h3>Computer Networks</h3>
+
+                    <p>
+                        Networking Models, Protocols, IP Addressing and Security
+                    </p>
+
+                    <div class="subject-progress">
+
+                        <div class="progress-label">
+
+                            <span>Progress</span>
+
+                            <strong>74%</strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill" style="width:74%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="subject-btn"
+                        onclick="openSubject('Computer Networks')">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        function openSubject(subject) {
+
+            alert(
+                subject +
+                " selected! Study materials will be available here."
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

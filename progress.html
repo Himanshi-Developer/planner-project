@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Progress - AI Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>AI Study Planner</h2>
+                <p>Smart Learning System</p>
+            </div>
+
+            <nav>
+
+                <a href="dashboard.html">
+                    🏠 Dashboard
+                </a>
+
+                <a href="subjects.html">
+                    📚 Subjects
+                </a>
+
+                <a href="planner.html">
+                    📅 Study Planner
+                </a>
+
+                <a href="progress.html" class="active">
+                    📊 Progress
+                </a>
+
+                <a href="quiz.html">
+                    📝 Quiz
+                </a>
+
+                <a href="ai-assistant.html">
+                    🤖 AI Doubt Assistant
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="login.html">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Progress Analysis</h1>
+
+                    <p>
+                        Analyze your academic performance and learning progress.
+                    </p>
+
+                </div>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        H
+                    </div>
+
+                    <div>
+
+                        <strong>Student</strong>
+
+                        <span>Active Learner</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- OVERALL PERFORMANCE -->
+
+            <section class="performance-summary">
+
+                <div class="overall-score">
+
+                    <div class="score-circle">
+
+                        <span>78%</span>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Overall Performance</h2>
+
+                        <p>
+                            Good progress! Keep working consistently.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="performance-stat">
+
+                    <span>Study Hours</span>
+
+                    <strong>24h</strong>
+
+                </div>
+
+
+                <div class="performance-stat">
+
+                    <span>Tasks Completed</span>
+
+                    <strong id="completedDisplay">1</strong>
+
+                </div>
+
+
+                <div class="performance-stat">
+
+                    <span>Study Streak</span>
+
+                    <strong>7 Days 🔥</strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBJECT PERFORMANCE -->
+
+            <section class="dashboard-card progress-analysis-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>Subject-wise Performance</h3>
+
+                        <p>
+                            Your performance across different subjects.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MATHEMATICS -->
+
+                <div class="analysis-item">
+
+                    <div class="analysis-header">
+
+                        <div class="analysis-subject">
+
+                            <span class="analysis-icon">
+                                🔢
+                            </span>
+
+                            <div>
+
+                                <strong>Mathematics</strong>
+
+                                <small>Strong Area</small>
+
+                            </div>
+
+                        </div>
+
+                        <strong>82%</strong>
+
+                    </div>
+
+                    <div class="analysis-bar">
+
+                        <div style="width:82%"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPUTER SCIENCE -->
+
+                <div class="analysis-item">
+
+                    <div class="analysis-header">
+
+                        <div class="analysis-subject">
+
+                            <span class="analysis-icon">
+                                💻
+                            </span>
+
+                            <div>
+
+                                <strong>Computer Science</strong>
+
+                                <small>Good</small>
+
+                            </div>
+
+                        </div>
+
+                        <strong>76%</strong>
+
+                    </div>
+
+                    <div class="analysis-bar">
+
+                        <div style="width:76%"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATABASE -->
+
+                <div class="analysis-item">
+
+                    <div class="analysis-header">
+
+                        <div class="analysis-subject">
+
+                            <span class="analysis-icon">
+                                🗄️
+                            </span>
+
+                            <div>
+
+                                <strong>Database Management</strong>
+
+                                <small>Needs Improvement</small>
+
+                            </div>
+
+                        </div>
+
+                        <strong>71%</strong>
+
+                    </div>
+
+                    <div class="analysis-bar">
+
+                        <div style="width:71%"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRAMMING -->
+
+                <div class="analysis-item">
+
+                    <div class="analysis-header">
+
+                        <div class="analysis-subject">
+
+                            <span class="analysis-icon">
+                                👨‍💻
+                            </span>
+
+                            <div>
+
+                                <strong>Programming</strong>
+
+                                <small>Excellent</small>
+
+                            </div>
+
+                        </div>
+
+                        <strong>88%</strong>
+
+                    </div>
+
+                    <div class="analysis-bar">
+
+                        <div style="width:88%"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPERATING SYSTEM -->
+
+                <div class="analysis-item">
+
+                    <div class="analysis-header">
+
+                        <div class="analysis-subject">
+
+                            <span class="analysis-icon">
+                                ⚙️
+                            </span>
+
+                            <div>
+
+                                <strong>Operating Systems</strong>
+
+                                <small>Needs Improvement</small>
+
+                            </div>
+
+                        </div>
+
+                        <strong>69%</strong>
+
+                    </div>
+
+                    <div class="analysis-bar">
+
+                        <div style="width:69%"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPUTER NETWORKS -->
+
+                <div class="analysis-item">
+
+                    <div class="analysis-header">
+
+                        <div class="analysis-subject">
+
+                            <span class="analysis-icon">
+                                🌐
+                            </span>
+
+                            <div>
+
+                                <strong>Computer Networks</strong>
+
+                                <small>Good</small>
+
+                            </div>
+
+                        </div>
+
+                        <strong>74%</strong>
+
+                    </div>
+
+                    <div class="analysis-bar">
+
+                        <div style="width:74%"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYSIS CARDS -->
+
+            <section class="analysis-grid">
+
+
+                <div class="analysis-box">
+
+                    <div class="analysis-box-icon">
+                        💪
+                    </div>
+
+                    <h3>Strongest Subject</h3>
+
+                    <strong>Programming</strong>
+
+                    <p>
+                        Your current performance is 88%.
+                        Continue practicing to maintain your strength.
+                    </p>
+
+                </div>
+
+
+                <div class="analysis-box">
+
+                    <div class="analysis-box-icon">
+                        ⚠️
+                    </div>
+
+                    <h3>Needs Attention</h3>
+
+                    <strong>Operating Systems</strong>
+
+                    <p>
+                        Your performance is 69%.
+                        Consider allocating more study time to this subject.
+                    </p>
+
+                </div>
+
+
+                <div class="analysis-box">
+
+                    <div class="analysis-box-icon">
+                        🎯
+                    </div>
+
+                    <h3>Recommended Goal</h3>
+
+                    <strong>85% Overall</strong>
+
+                    <p>
+                        Improve your weaker subjects to reach your next
+                        performance milestone.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- AI ANALYSIS -->
+
+            <section class="ai-card">
+
+                <div class="ai-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h3>AI Performance Analysis</h3>
+
+                    <p id="aiAnalysis">
+
+                        Based on your current performance, you are doing well
+                        in Programming and Mathematics. Your weaker areas are
+                        Operating Systems and Database Management. The system
+                        recommends spending additional study time on these
+                        subjects.
+
+                    </p>
+
+                </div>
+
+                <button onclick="generateAnalysis()">
+                    Generate Analysis
+                </button>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        function generateAnalysis() {
+
+            const analysis =
+                document.getElementById("aiAnalysis");
+
+            analysis.innerHTML =
+
+                "<strong>Analysis Generated:</strong> " +
+
+                "Your strongest subject is Programming with 88%. " +
+
+                "Operating Systems currently requires the most attention " +
+
+                "with 69%. We recommend increasing your study time for " +
+
+                "Operating Systems and Database Management.";
+
+        }
+
+
+        /* READ COMPLETED TASKS FROM PLANNER */
+
+        const tasks =
+            JSON.parse(localStorage.getItem("studyTasks")) || [];
+
+        const completed =
+            tasks.filter(task => task.completed).length;
+
+        document.getElementById("completedDisplay")
+            .textContent = completed;
+
+    </script>
+
+</body>
+
+</html>
